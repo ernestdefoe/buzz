@@ -12,7 +12,7 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
 /**
- * GET /api/buzz?after=<id>[&recent=<n>]
+ * GET /api/buzz?after=<id>[&recent=<n>].
  *
  * - No `after`: where "now" is, plus up to `recent` (at most 3) rows from the
  *   last hour for context. Nothing older is ever replayed.

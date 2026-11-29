@@ -2,6 +2,7 @@
 
 // Stand-ins for Ernest's extensions that are not on Packagist, shaped like
 // the real classes Buzz reads (see tests/phpstan/optional-extensions.php).
+
 namespace Ernestdefoe\Ladder\Notification {
     if (! class_exists(PromotedBlueprint::class)) {
         class PromotedBlueprint implements \Flarum\Notification\Blueprint\BlueprintInterface
