@@ -14,8 +14,15 @@ $setup->run();
  * per-test transaction and leak rows into the next test.
  */
 $config = require $setup->tmpDir().'/config.php';
+$database = $config['database'];
+// SQLite's file sits in the test tmp dir under a relative name. Core resolves
+// it against its Paths; there is no forum container here, so do the same by
+// hand (Flarum 2.1's Illuminate otherwise asks the container for Paths).
+if ($database['driver'] === 'sqlite' && ! file_exists($database['database'])) {
+    $database['database'] = $setup->tmpDir().'/'.$database['database'];
+}
 $capsule = new Illuminate\Database\Capsule\Manager();
-$capsule->addConnection($config['database']);
+$capsule->addConnection($database);
 $schema = $capsule->getConnection()->getSchemaBuilder();
 
 // ernestdefoe/brainstorm 1.2
