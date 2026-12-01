@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Buzz;
+namespace ErnestDefoe\Buzz;
 
 use Carbon\Carbon;
 use Flarum\User\User;
@@ -16,7 +16,7 @@ use Illuminate\Contracts\Queue\Queue;
  *
  * Other extensions call this too:
  *
- *     resolve(\Ernestdefoe\Buzz\Recorder::class)->record('acme.thing', $user, ['title' => $title], [
+ *     resolve(\ErnestDefoe\Buzz\Recorder::class)->record('acme.thing', $user, ['title' => $title], [
  *         'route' => ['name' => 'acme.thing', 'params' => ['id' => $thing->id]],
  *         'subject_id' => $thing->id,
  *     ]);

@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Buzz\Tests\integration\api;
+namespace ErnestDefoe\Buzz\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Buzz\Tests\integration\BuzzTestCase;
+use ErnestDefoe\Buzz\Tests\integration\BuzzTestCase;
 use Flarum\User\User;
 use PHPUnit\Framework\Attributes\Depends;
 use PHPUnit\Framework\Attributes\Test;
@@ -87,7 +87,7 @@ class PageLoadQueriesTest extends BuzzTestCase
         for ($i = 0; $i < 30; $i++) {
             $this->insertEvent('member', 2);
         }
-        $this->app()->getContainer()->make(\Illuminate\Contracts\Cache\Repository::class)->forever(\Ernestdefoe\Buzz\Recorder::LATEST, 30);
+        $this->app()->getContainer()->make(\Illuminate\Contracts\Cache\Repository::class)->forever(\ErnestDefoe\Buzz\Recorder::LATEST, 30);
 
         $with = $this->measure();
 

@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Buzz\Api;
+namespace ErnestDefoe\Buzz\Api;
 
-use Ernestdefoe\Buzz\Types;
+use ErnestDefoe\Buzz\Types;
 use Flarum\Frontend\Document;
 use Symfony\Contracts\Translation\TranslatorInterface;
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Buzz;
+namespace ErnestDefoe\Buzz;
 
 use Flarum\User\Guest;
 use Illuminate\Contracts\Container\Container;

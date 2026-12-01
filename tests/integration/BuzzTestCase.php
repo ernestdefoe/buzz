@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Buzz\Tests\integration;
+namespace ErnestDefoe\Buzz\Tests\integration;
 
 use Carbon\Carbon;
-use Ernestdefoe\Buzz\Recorder;
+use ErnestDefoe\Buzz\Recorder;
 use Flarum\Extend;
 use Flarum\Locale\LocaleManager;
 use Flarum\Testing\integration\RetrievesAuthorizedUsers;

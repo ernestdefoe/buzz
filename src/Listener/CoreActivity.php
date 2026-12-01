@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Buzz\Listener;
+namespace ErnestDefoe\Buzz\Listener;
 
-use Ernestdefoe\Buzz\BuzzEvent;
-use Ernestdefoe\Buzz\Recorder;
-use Ernestdefoe\Buzz\Settings;
+use ErnestDefoe\Buzz\BuzzEvent;
+use ErnestDefoe\Buzz\Recorder;
+use ErnestDefoe\Buzz\Settings;
 use Flarum\Approval\Event\PostWasApproved;
 use Flarum\Discussion\Discussion;
 use Flarum\Discussion\Event as DiscussionEvent;

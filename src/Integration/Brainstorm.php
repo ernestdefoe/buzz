@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Buzz\Integration;
+namespace ErnestDefoe\Buzz\Integration;
 
 use ErnestDefoe\Brainstorm\OptOut;
-use Ernestdefoe\Buzz\Feed;
-use Ernestdefoe\Buzz\Recorder;
+use ErnestDefoe\Buzz\Feed;
+use ErnestDefoe\Buzz\Recorder;
 use Flarum\User\User;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -42,7 +42,7 @@ class Brainstorm
         ]);
     }
 
-    /** @param Builder<\Ernestdefoe\Buzz\BuzzEvent> $query */
+    /** @param Builder<\ErnestDefoe\Buzz\BuzzEvent> $query */
     public static function scope(Builder $query, User $actor): void
     {
         if (class_exists(OptOut::class)) {

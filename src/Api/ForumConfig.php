@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Buzz\Api;
+namespace ErnestDefoe\Buzz\Api;
 
-use Ernestdefoe\Buzz\Broadcaster;
-use Ernestdefoe\Buzz\Recorder;
-use Ernestdefoe\Buzz\Settings;
-use Ernestdefoe\Buzz\Types;
+use ErnestDefoe\Buzz\Broadcaster;
+use ErnestDefoe\Buzz\Recorder;
+use ErnestDefoe\Buzz\Settings;
+use ErnestDefoe\Buzz\Types;
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as Cache;
 

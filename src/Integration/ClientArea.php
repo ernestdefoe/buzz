@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Buzz\Integration;
+namespace ErnestDefoe\Buzz\Integration;
 
-use Ernestdefoe\Buzz\Recorder;
-use Ernestdefoe\Buzz\Settings;
+use ErnestDefoe\Buzz\Recorder;
+use ErnestDefoe\Buzz\Settings;
 
 /**
  * ernestdefoe/client-area: a first paid purchase.

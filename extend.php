@@ -9,13 +9,13 @@
  * on the server by one query. The browser shows them one at a time.
  */
 
-use Ernestdefoe\Buzz\Api;
-use Ernestdefoe\Buzz\BuzzServiceProvider;
-use Ernestdefoe\Buzz\BuzzUserSetting;
-use Ernestdefoe\Buzz\Console\PruneCommand;
-use Ernestdefoe\Buzz\Extend\Buzz;
-use Ernestdefoe\Buzz\Integration;
-use Ernestdefoe\Buzz\Listener\CoreActivity;
+use ErnestDefoe\Buzz\Api;
+use ErnestDefoe\Buzz\BuzzServiceProvider;
+use ErnestDefoe\Buzz\BuzzUserSetting;
+use ErnestDefoe\Buzz\Console\PruneCommand;
+use ErnestDefoe\Buzz\Extend\Buzz;
+use ErnestDefoe\Buzz\Integration;
+use ErnestDefoe\Buzz\Listener\CoreActivity;
 use Flarum\Api\Context;
 use Flarum\Api\Endpoint;
 use Flarum\Api\Resource\ForumResource;

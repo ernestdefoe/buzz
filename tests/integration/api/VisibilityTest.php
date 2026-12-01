@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Buzz\Tests\integration\api;
+namespace ErnestDefoe\Buzz\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Buzz\Listener\CoreActivity;
-use Ernestdefoe\Buzz\Tests\integration\BuzzTestCase;
+use ErnestDefoe\Buzz\Listener\CoreActivity;
+use ErnestDefoe\Buzz\Tests\integration\BuzzTestCase;
 use Flarum\Discussion\Discussion;
 use Flarum\Group\Group;
 use Flarum\Post\CommentPost;

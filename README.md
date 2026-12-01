@@ -83,9 +83,9 @@ If [flarum/realtime](https://github.com/flarum/realtime) is enabled and the brow
 Register a type with the extender, then record events with the recorder.
 
 ```php
-use Ernestdefoe\Buzz\Extend\Buzz;
-use Ernestdefoe\Buzz\Feed;
-use Ernestdefoe\Buzz\Recorder;
+use ErnestDefoe\Buzz\Extend\Buzz;
+use ErnestDefoe\Buzz\Feed;
+use ErnestDefoe\Buzz\Recorder;
 use Flarum\Extend;
 
 return [

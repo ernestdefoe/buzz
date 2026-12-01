@@ -1,11 +1,11 @@
 <?php
 
-namespace Ernestdefoe\Buzz\Tests\integration\api;
+namespace ErnestDefoe\Buzz\Tests\integration\api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Buzz\Pruner;
-use Ernestdefoe\Buzz\Recorder;
-use Ernestdefoe\Buzz\Tests\integration\BuzzTestCase;
+use ErnestDefoe\Buzz\Pruner;
+use ErnestDefoe\Buzz\Recorder;
+use ErnestDefoe\Buzz\Tests\integration\BuzzTestCase;
 use Flarum\User\User;
 use PHPUnit\Framework\Attributes\Test;
 
@@ -64,7 +64,7 @@ class PollTest extends BuzzTestCase
     #[Test]
     public function a_member_is_never_shown_their_own_activity(): void
     {
-        $this->extend((new \Ernestdefoe\Buzz\Extend\Buzz())->type('acme.win', 'fas fa-trophy', 'ernestdefoe-buzz.forum.event.member'));
+        $this->extend((new \ErnestDefoe\Buzz\Extend\Buzz())->type('acme.win', 'fas fa-trophy', 'ernestdefoe-buzz.forum.event.member'));
         $this->boot();
         $recorder = $this->app()->getContainer()->make(Recorder::class);
         $recorder->record('member', User::find(2));
@@ -189,7 +189,7 @@ class PollTest extends BuzzTestCase
 
         $this->record(Recorder::PRUNE_ODDS * 10);
 
-        $queue->assertPushed(\Ernestdefoe\Buzz\PruneJob::class);
+        $queue->assertPushed(\ErnestDefoe\Buzz\PruneJob::class);
         $this->assertSame(Recorder::PRUNE_ODDS * 10, $this->database()->table('buzz_events')->count(), 'nothing pruned on the request');
     }
 

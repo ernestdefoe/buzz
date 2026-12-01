@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Buzz\Api;
+namespace ErnestDefoe\Buzz\Api;
 
 use Flarum\Api\Context;
 use Flarum\Api\Schema;

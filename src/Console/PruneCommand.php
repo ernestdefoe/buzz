@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Buzz\Console;
+namespace ErnestDefoe\Buzz\Console;
 
-use Ernestdefoe\Buzz\Pruner;
+use ErnestDefoe\Buzz\Pruner;
 use Flarum\Console\AbstractCommand;
 
 class PruneCommand extends AbstractCommand

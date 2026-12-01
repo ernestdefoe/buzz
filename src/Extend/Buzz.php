@@ -1,10 +1,10 @@
 <?php
 
-namespace Ernestdefoe\Buzz\Extend;
+namespace ErnestDefoe\Buzz\Extend;
 
 use Closure;
-use Ernestdefoe\Buzz\Type;
-use Ernestdefoe\Buzz\Types;
+use ErnestDefoe\Buzz\Type;
+use ErnestDefoe\Buzz\Types;
 use Flarum\Extend\ExtenderInterface;
 use Flarum\Extension\Extension;
 use Illuminate\Contracts\Container\Container;
@@ -12,14 +12,14 @@ use Illuminate\Contracts\Container\Container;
 /**
  * Lets any extension add its own kind of broadcast.
  *
- *     (new \Ernestdefoe\Buzz\Extend\Buzz())
+ *     (new \ErnestDefoe\Buzz\Extend\Buzz())
  *         ->type('acme.photo', 'fas fa-camera', 'acme-photos.forum.buzz.photo', [
  *             'name' => 'acme-photos.admin.buzz.photo',   // admin switch label (optional)
  *             'permission' => 'acme.viewPhotos',           // viewers need this (optional)
  *             'scope' => fn ($query, $actor) => ...,       // one where-clause per viewer (optional)
  *         ]);
  *
- * Record one with `resolve(\Ernestdefoe\Buzz\Recorder::class)->record(...)`.
+ * Record one with `resolve(\ErnestDefoe\Buzz\Recorder::class)->record(...)`.
  * Put the extender inside `Extend\Conditional::whenExtensionEnabled('ernestdefoe-buzz', ...)`
  * so your extension works without Buzz.
  */

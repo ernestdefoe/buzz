@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Buzz\Api;
+namespace ErnestDefoe\Buzz\Api;
 
 use Flarum\Http\RequestUtil;
 use Illuminate\Contracts\Cache\Repository as Cache;

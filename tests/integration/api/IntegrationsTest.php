@@ -116,13 +116,13 @@ namespace ErnestDefoe\Brainstorm\Event {
     }
 }
 
-namespace Ernestdefoe\Buzz\Tests\integration\api {
+namespace ErnestDefoe\Buzz\Tests\integration\api {
     use Carbon\Carbon;
-    use Ernestdefoe\Buzz\Extend\Buzz;
-    use Ernestdefoe\Buzz\Integration;
-    use Ernestdefoe\Buzz\Recorder;
-    use Ernestdefoe\Buzz\Tests\integration\BuzzTestCase;
-    use Ernestdefoe\Buzz\Types;
+    use ErnestDefoe\Buzz\Extend\Buzz;
+    use ErnestDefoe\Buzz\Integration;
+    use ErnestDefoe\Buzz\Recorder;
+    use ErnestDefoe\Buzz\Tests\integration\BuzzTestCase;
+    use ErnestDefoe\Buzz\Types;
     use Flarum\Group\Group;
     use Flarum\Locale\LocaleManager;
     use Flarum\User\User;

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ernestdefoe\Buzz;
+namespace ErnestDefoe\Buzz;
 
 use Carbon\Carbon;
 

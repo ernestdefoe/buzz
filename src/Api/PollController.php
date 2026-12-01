@@ -1,9 +1,9 @@
 <?php
 
-namespace Ernestdefoe\Buzz\Api;
+namespace ErnestDefoe\Buzz\Api;
 
 use Carbon\Carbon;
-use Ernestdefoe\Buzz\Feed;
+use ErnestDefoe\Buzz\Feed;
 use Flarum\Http\RequestUtil;
 use Laminas\Diactoros\Response\EmptyResponse;
 use Laminas\Diactoros\Response\JsonResponse;

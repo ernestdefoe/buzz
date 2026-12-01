@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Buzz\Api;
+namespace ErnestDefoe\Buzz\Api;
 
-use Ernestdefoe\Buzz\BuzzUserSetting;
+use ErnestDefoe\Buzz\BuzzUserSetting;
 use Flarum\Api\Context;
 use Flarum\Api\Endpoint;
 use Flarum\Api\Schema;

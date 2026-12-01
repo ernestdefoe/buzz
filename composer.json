@@ -45,12 +45,13 @@
     },
     "autoload": {
         "psr-4": {
-            "Ernestdefoe\\Buzz\\": "src/"
-        }
+            "ErnestDefoe\\Buzz\\": "src/"
+        },
+        "files": ["compat.php"]
     },
     "autoload-dev": {
         "psr-4": {
-            "Ernestdefoe\\Buzz\\Tests\\": "tests/"
+            "ErnestDefoe\\Buzz\\Tests\\": "tests/"
         }
     },
     "extra": {

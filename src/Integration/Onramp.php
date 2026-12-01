@@ -1,8 +1,8 @@
 <?php
 
-namespace Ernestdefoe\Buzz\Integration;
+namespace ErnestDefoe\Buzz\Integration;
 
-use Ernestdefoe\Buzz\Recorder;
+use ErnestDefoe\Buzz\Recorder;
 
 /** ernestdefoe/onramp: a member finished their onboarding quest (sent once per member, ever). */
 class Onramp
