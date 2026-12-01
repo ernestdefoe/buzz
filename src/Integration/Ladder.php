@@ -26,7 +26,7 @@ class Ladder
      */
     public function __invoke(BlueprintInterface $blueprint, array $recipients): array
     {
-        if ($blueprint instanceof \Ernestdefoe\Ladder\Notification\PromotedBlueprint) {
+        if ($blueprint instanceof \ErnestDefoe\Ladder\Notification\PromotedBlueprint) {
             $group = $blueprint->group;
 
             // A hidden group is a rank nobody else is meant to see.

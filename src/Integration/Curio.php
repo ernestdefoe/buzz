@@ -25,7 +25,7 @@ class Curio
 
     public function __invoke(Context $context, mixed $item): mixed
     {
-        if (! $item instanceof \Ernestdefoe\Curio\Item || ! $item->wasRecentlyCreated || $item->status === 'wishlist') {
+        if (! $item instanceof \ErnestDefoe\Curio\Item || ! $item->wasRecentlyCreated || $item->status === 'wishlist') {
             return $item;
         }
 
@@ -47,6 +47,6 @@ class Curio
     /** @param Builder<\ErnestDefoe\Buzz\BuzzEvent> $query */
     public static function scope(Builder $query, User $actor): void
     {
-        Feed::whereExists($query, \Ernestdefoe\Curio\Item::query()->whereVisibleTo($actor), 'curio_items.id');
+        Feed::whereExists($query, \ErnestDefoe\Curio\Item::query()->whereVisibleTo($actor), 'curio_items.id');
     }
 }

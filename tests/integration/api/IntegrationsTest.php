@@ -3,7 +3,7 @@
 // Stand-ins for Ernest's extensions that are not on Packagist, shaped like
 // the real classes Buzz reads (see tests/phpstan/optional-extensions.php).
 
-namespace Ernestdefoe\Ladder\Notification {
+namespace ErnestDefoe\Ladder\Notification {
     if (! class_exists(PromotedBlueprint::class)) {
         class PromotedBlueprint implements \Flarum\Notification\Blueprint\BlueprintInterface
         {
@@ -41,7 +41,7 @@ namespace Ernestdefoe\Ladder\Notification {
 
 namespace ErnestDefoe\Cadence\Notification {
     if (! class_exists(StreakMoment::class)) {
-        class StreakMoment extends \Ernestdefoe\Ladder\Notification\PromotedBlueprint
+        class StreakMoment extends \ErnestDefoe\Ladder\Notification\PromotedBlueprint
         {
             public function __construct(public \Flarum\User\User $user, public string $event, public int $value, public string $on)
             {
@@ -203,8 +203,8 @@ namespace ErnestDefoe\Buzz\Tests\integration\api {
 
             $hook = $this->app()->getContainer()->make(Integration\Ladder::class);
             $user = User::find(2);
-            $this->assertSame([$user], $hook(new \Ernestdefoe\Ladder\Notification\PromotedBlueprint(Group::find(10)), [$user]), 'recipients pass through untouched');
-            $hook(new \Ernestdefoe\Ladder\Notification\PromotedBlueprint(Group::find(11)), [$user]);
+            $this->assertSame([$user], $hook(new \ErnestDefoe\Ladder\Notification\PromotedBlueprint(Group::find(10)), [$user]), 'recipients pass through untouched');
+            $hook(new \ErnestDefoe\Ladder\Notification\PromotedBlueprint(Group::find(11)), [$user]);
 
             $served = $this->poll(null, ['after' => 0])['body']['events'];
             $this->assertSame(["\u{1} reached the rank \u{2}Veteran\u{2}"], array_column($served, 'text'));

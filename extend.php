@@ -140,7 +140,7 @@ return [
                 'name' => 'ernestdefoe-buzz.admin.types.collection', 'extension' => 'ernestdefoe-curio',
                 'scope' => [Integration\Curio::class, 'scope'],
             ]),
-            (new Extend\ApiResource(\Ernestdefoe\Curio\Api\ItemResource::class))
+            (new Extend\ApiResource(\ErnestDefoe\Curio\Api\ItemResource::class))
                 ->endpoint(Endpoint\Create::class, fn (Endpoint\Create $endpoint) => $endpoint->after(
                     fn (Context $context, mixed $item) => resolve(Integration\Curio::class)($context, $item)
                 )),

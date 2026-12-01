@@ -2,7 +2,7 @@
 
 // The parts of Ernest's optional extensions that Buzz reads, for PHPStan only.
 
-namespace Ernestdefoe\Ladder\Notification {
+namespace ErnestDefoe\Ladder\Notification {
     use Flarum\Group\Group;
 
     class PromotedBlueprint implements \Flarum\Notification\Blueprint\BlueprintInterface
@@ -77,7 +77,7 @@ namespace ErnestDefoe\Brainstorm\Event {
     }
 }
 
-namespace Ernestdefoe\Curio {
+namespace ErnestDefoe\Curio {
     /**
      * @property int $id
      * @property string $name
@@ -99,7 +99,7 @@ namespace Ernestdefoe\Curio {
     }
 }
 
-namespace Ernestdefoe\Curio\Api {
+namespace ErnestDefoe\Curio\Api {
     class ItemResource extends \Flarum\Api\Resource\AbstractDatabaseResource
     {
     }

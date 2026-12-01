@@ -33,6 +33,10 @@
         "php": "^8.3",
         "flarum/core": "^2.0"
     },
+    "conflict": {
+        "ernestdefoe/curio": "<1.28.3",
+        "ernestdefoe/ladder": "<1.6.2"
+    },
     "suggest": {
         "flarum/realtime": "Events arrive the moment they happen instead of on the next poll.",
         "fof/badges": "Broadcast badges as members earn them.",
