@@ -124,6 +124,7 @@ namespace Ernestdefoe\Buzz\Tests\integration\api {
     use Ernestdefoe\Buzz\Tests\integration\BuzzTestCase;
     use Ernestdefoe\Buzz\Types;
     use Flarum\Group\Group;
+    use Flarum\Locale\LocaleManager;
     use Flarum\User\User;
     use FoF\Badges\Badge;
     use FoF\Badges\Event\BadgeAwarded;
@@ -302,6 +303,27 @@ namespace Ernestdefoe\Buzz\Tests\integration\api {
             $served = $this->poll(2, ['after' => 0])['body']['events'];
             $this->assertCount(1, $served, 'the scope removed subject 99');
             $this->assertSame(['name' => 'acme', 'params' => ['id' => 1]], $served[0]['route']);
+        }
+
+        #[Test]
+        public function another_extensions_event_string_is_finished_on_the_server(): void
+        {
+            // Renown, Trust Levels and others register event strings that take {user}.
+            // The server translates them; the browser only ever gets the finished text.
+            $this->extension('ernestdefoe-buzz');
+            $this->extend((new Buzz())->type('acme.rank', 'fas fa-medal', 'acme.forum.buzz.rank'));
+            $this->boot();
+            $this->app()->getContainer()->make(LocaleManager::class)->addTranslations('en', __DIR__.'/../fixtures/acme.en.yml');
+
+            $recorder = $this->app()->getContainer()->make(Recorder::class);
+            $recorder->record('acme.rank', User::find(2), ['rank' => 'Veteran']);
+            $recorder->record('acme.rank', User::find(2), ['rank' => 'Elite'], ['anonymous' => true]);
+
+            $this->assertSame(
+                ["\u{1} reached the rank \u{2}Veteran\u{2}", "Someone reached the rank \u{2}Elite\u{2}"],
+                array_column($this->poll(null, ['after' => 0])['body']['events'], 'text'),
+                'the name goes where {user} was (a marker the card fills in, or "Someone"); no placeholder is left'
+            );
         }
 
         #[Test]

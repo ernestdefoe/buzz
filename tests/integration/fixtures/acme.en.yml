@@ -1,0 +1,5 @@
+# Another extension's event string, written the way Renown and Trust Levels write theirs.
+acme:
+  forum:
+    buzz:
+      rank: "{user} reached the rank {rank}"

@@ -11,7 +11,10 @@ use Closure;
  * - `icon`        a Font Awesome class, drawn beside the text.
  * - `label`       a translation key. It gets `{user}` (the member's name, drawn
  *                 by the browser as a link or plain text) and every scalar
- *                 the recorder put in the event's `params`.
+ *                 the recorder put in the event's `params`. It is translated
+ *                 on the server (Feed) and the browser gets finished text,
+ *                 so `{user}` is safe here: the JS translator, which calls
+ *                 displayName() on a `user` value, never sees it.
  * - `permission`  a global permission a viewer must hold to see any of them
  *                 (asked in PHP from the viewer's already-loaded groups).
  * - `scope`       optional fn (Builder $query, User $actor): void, narrowing

@@ -1,17 +1,19 @@
 ernestdefoe-buzz:
   forum:
     someone: Someone
+    # Event strings are translated on the server (src/Feed.php) and reach the browser as finished
+    # text, so {user} never meets the JS translator. Other extensions' event strings use {user} too.
     event:
-      discussion: "{user} started {title}"
-      reply: "{user} replied to {title}"
-      member: "{user} just joined"
-      badge: "{user} earned the {badge} badge"
-      rank: "{user} reached the rank {rank}"
-      streak: "{user} hit a {days}-day streak"
-      quest: "{user} finished the onboarding quest"
-      quiz: "{user} passed {quiz}"
-      collection: "{user} added {item} to {collection}"
-      purchase: "{user} bought {product}"
+      discussion: "{user} started {title}" # standards-ok: translated only by PHP (Feed.php), never by the JS translator
+      reply: "{user} replied to {title}" # standards-ok: translated only by PHP (Feed.php), never by the JS translator
+      member: "{user} just joined" # standards-ok: translated only by PHP (Feed.php), never by the JS translator
+      badge: "{user} earned the {badge} badge" # standards-ok: translated only by PHP (Feed.php), never by the JS translator
+      rank: "{user} reached the rank {rank}" # standards-ok: translated only by PHP (Feed.php), never by the JS translator
+      streak: "{user} hit a {days}-day streak" # standards-ok: translated only by PHP (Feed.php), never by the JS translator
+      quest: "{user} finished the onboarding quest" # standards-ok: translated only by PHP (Feed.php), never by the JS translator
+      quiz: "{user} passed {quiz}" # standards-ok: translated only by PHP (Feed.php), never by the JS translator
+      collection: "{user} added {item} to {collection}" # standards-ok: translated only by PHP (Feed.php), never by the JS translator
+      purchase: "{user} bought {product}" # standards-ok: translated only by PHP (Feed.php), never by the JS translator
     more: "{count, plural, one {+# more} other {+# more}}"
     close: Close
     label: Live activity
