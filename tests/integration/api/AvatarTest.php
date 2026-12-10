@@ -77,7 +77,7 @@ class AvatarTest extends BuzzTestCase
 
         $this->assertSame([], $guest, 'a guest poll writes nothing');
         // Core's own bookkeeping for a signed-in request (the test's session token, last seen) is all a member's poll writes.
-        $this->assertSame([], array_values(array_filter($member, fn ($sql) => ! str_contains($sql, 'access_tokens') && ! preg_match('/update "?users"? set "?last_seen_at"? = \? where/', $sql))), 'a member poll writes nothing of its own');
+        $this->assertSame([], array_values(array_filter($member, fn ($sql) => ! str_contains($sql, 'access_tokens') && ! preg_match('/update ["`]?\w*users["`]? set ["`]?last_seen_at["`]? = \? where/', $sql))), 'a member poll writes nothing of its own');
         $this->assertSame(0, SavingAvatarDriver::$calls, 'the avatar driver is never asked');
         $this->assertSame(5, User::query()->count());
 
@@ -94,13 +94,13 @@ class AvatarTest extends BuzzTestCase
         $this->boot();
         $this->insertEvent('member', 1);
         $this->insertEvent('member', 5);
-        $this->insertEvent('member', 3);
+        $last = $this->insertEvent('member', 3);
 
         foreach ([null, 2] as $as) {
             $poll = $this->poll($as, ['after' => 0]);
             $this->assertSame(200, $poll['status'], json_encode($poll['body']));
             $this->assertSame(['admin', 'uploaded'], array_column(array_column($poll['body']['events'], 'user'), 'name'));
-            $this->assertSame(3, $poll['body']['cursor'], 'the cursor still moves past the row left out');
+            $this->assertSame($last, $poll['body']['cursor'], 'the cursor still moves past the row left out');
         }
     }
 }
