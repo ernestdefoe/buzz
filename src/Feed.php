@@ -9,8 +9,10 @@ use Flarum\Post\Post;
 use Flarum\User\Guest;
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as Cache;
+use Illuminate\Contracts\Filesystem\Factory as Filesystem;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
+use Psr\Log\LoggerInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
@@ -41,6 +43,8 @@ class Feed
         private ExtensionManager $extensions,
         private SlugManager $slugs,
         private TranslatorInterface $translator,
+        private Filesystem $filesystem,
+        private LoggerInterface $log,
     ) {
     }
 
@@ -228,25 +232,37 @@ class Feed
                 continue;
             }
 
-            $data = $row->data ?? [];
-            $anonymous = ! empty($data['anonymous']) || ! $row->user_id;
-            $params = self::markSubjects((array) ($data['params'] ?? []));
-            $params['user'] = $anonymous ? $someone : self::USER_MARK;
-            $user = $anonymous ? null : $this->author($row);
-
-            $out[] = [
-                'id' => $row->id,
-                'type' => $row->type,
-                'icon' => $type->icon,
-                'text' => $this->translator->trans($type->label, $params),
-                'user' => $user,
-                'route' => $data['route'] ?? null,
-                'url' => $data['url'] ?? null,
-                'at' => $row->created_at->toIso8601String(),
-            ];
+            // One row that cannot be drawn (another extension's translator or slug
+            // driver throwing) is left out; it never turns the whole poll into a 500.
+            try {
+                $out[] = $this->presentRow($row, $type, $someone);
+            } catch (\Throwable $e) {
+                $this->log->warning('[ernestdefoe/buzz] left out event '.$row->id.': '.$e->getMessage());
+            }
         }
 
         return $out;
+    }
+
+    /** @return array<string, mixed> */
+    private function presentRow(BuzzEvent $row, Type $type, string $someone): array
+    {
+        $data = $row->data ?? [];
+        $anonymous = ! empty($data['anonymous']) || ! $row->user_id;
+        $params = self::markSubjects((array) ($data['params'] ?? []));
+        $params['user'] = $anonymous ? $someone : self::USER_MARK;
+        $user = $anonymous ? null : $this->author($row);
+
+        return [
+            'id' => $row->id,
+            'type' => $row->type,
+            'icon' => $type->icon,
+            'text' => $this->translator->trans($type->label, $params),
+            'user' => $user,
+            'route' => $data['route'] ?? null,
+            'url' => $data['url'] ?? null,
+            'at' => $row->created_at->toIso8601String(),
+        ];
     }
 
     /**
@@ -273,8 +289,12 @@ class Feed
      */
     private function author(BuzzEvent $row): array
     {
+        // A read-only stand-in for the name and slug. Its avatar is never asked
+        // for: an avatar driver may generate one and save() the model, which on a
+        // stand-in is an INSERT of a member who already exists (Boring Avatars
+        // did, and every poll answered 500).
         $model = new User();
-        $model->forceFill(['id' => $row->user_id, 'username' => $row->getAttribute('buzz_username'), 'avatar_url' => $row->getAttribute('buzz_avatar')]);
+        $model->forceFill(['id' => $row->user_id, 'username' => $row->getAttribute('buzz_username')]);
 
         if ($row->getAttribute('buzz_nickname') !== null) {
             $model->setAttribute('nickname', $row->getAttribute('buzz_nickname'));
@@ -285,9 +305,23 @@ class Feed
 
         return [
             'name' => $masked ? self::mask((string) $model->display_name) : $model->display_name,
-            'avatar' => $model->avatar_url,
+            'avatar' => $this->storedAvatar($row->getAttribute('buzz_avatar')),
             'slug' => $masked ? null : $this->slugs->forResource(User::class)->toSlug($model),
         ];
+    }
+
+    /**
+     * The avatar a member uploaded (or an admin set as a full URL), as core
+     * turns it into a URL. A member without one gets Buzz's own initial, so a
+     * poll never runs an avatar driver: no generation and no write per poll.
+     */
+    private function storedAvatar(mixed $path): ?string
+    {
+        if (! is_string($path) || $path === '') {
+            return null;
+        }
+
+        return str_contains($path, '://') ? $path : $this->filesystem->disk('flarum-avatars')->url($path);
     }
 
     /** "John Doe" → "J…e", as Invision's Live Activity masks names. */
