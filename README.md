@@ -126,9 +126,11 @@ resolve(Recorder::class)->record('acme.photo', $user, ['title' => $photo->title]
 
 ```
 composer require ernestdefoe/buzz
+php flarum extension:enable ernestdefoe-buzz
+php flarum cache:clear
 ```
 
-Then enable **Buzz** in the admin panel.
+Enabling runs the extension's migrations. You can also enable **Buzz** in the admin panel instead of the second command.
 
 ## Update
 
