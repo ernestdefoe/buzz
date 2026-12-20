@@ -376,8 +376,11 @@ export default class Display {
     this.render([track]);
 
     const distance = this.root.clientWidth + track.scrollWidth;
-    track.style.setProperty('--buzz-from', this.root.clientWidth + 'px');
-    track.style.setProperty('--buzz-to', -track.scrollWidth + 'px');
+    // Right-to-left text starts on the right, so the line scrolls the other
+    // way there: the start of each item still comes into view first.
+    const sign = getComputedStyle(this.root).direction === 'rtl' ? -1 : 1;
+    track.style.setProperty('--buzz-from', sign * this.root.clientWidth + 'px');
+    track.style.setProperty('--buzz-to', -sign * track.scrollWidth + 'px');
     track.style.animationDuration = Math.max(8, distance / 70) + 's';
     // Only now: started before its duration was set, it would end at once.
     track.classList.add('is-running');

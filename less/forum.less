@@ -142,7 +142,8 @@ a.Buzz-user:hover {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 34px 12px 12px;
+  padding-block: 12px;
+  padding-inline: 12px 34px;
   background: var(--body-bg);
   border: 1px solid var(--control-bg);
   border-radius: 14px;
@@ -159,7 +160,7 @@ a.Buzz-user:hover {
   .Buzz-close {
     position: absolute;
     top: 6px;
-    right: 6px;
+    inset-inline-end: 6px;
     width: 24px;
     height: 24px;
     font-size: 11px;
@@ -205,7 +206,7 @@ a.Buzz-user:hover {
 // The event's icon, small, on the avatar's corner.
 .Buzz-badge {
   position: absolute;
-  right: -3px;
+  inset-inline-end: -3px;
   bottom: -3px;
   width: 20px;
   height: 20px;
@@ -259,10 +260,16 @@ a.Buzz-action:focus-visible {
   right: var(--buzz-x, 16px);
 }
 
-// Parley's docked online list takes the right 300px on wide screens.
+// Bottom left and bottom right are the admin's physical choice, so they stay
+// physical in right-to-left too. Parley's docked online list takes 300px on
+// the reading-end side of wide screens: the right in LTR, the left in RTL.
 @media (min-width: 1200px) {
-  body.Parley--docked .Buzz--right {
+  body.Parley--docked .Buzz--right:dir(ltr) {
     right: ~"calc(var(--buzz-x, 16px) + 300px)";
+  }
+
+  body.Parley--docked .Buzz--left:dir(rtl) {
+    left: ~"calc(var(--buzz-x, 16px) + 300px)";
   }
 }
 
@@ -270,13 +277,14 @@ a.Buzz-action:focus-visible {
 
 .Buzz--ticker {
   top: var(--buzz-top, 0px);
-  left: 0;
-  right: 0;
+  inset-inline-start: 0;
+  inset-inline-end: 0;
   height: 40px;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 0 6px 0 16px;
+  padding-block: 0;
+  padding-inline: 16px 6px;
   background: var(--body-bg);
   border-bottom: 1px solid var(--control-bg);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
@@ -328,6 +336,10 @@ a.Buzz-action:focus-visible {
   z-index: 1;
   background: var(--body-bg);
   box-shadow: -12px 0 12px var(--body-bg);
+
+  &:dir(rtl) {
+    box-shadow: 12px 0 12px var(--body-bg);
+  }
 }
 
 .Buzz.is-paused .Buzz-track {
@@ -345,14 +357,14 @@ a.Buzz-action:focus-visible {
 
 @media (max-width: 767px) {
   .Buzz--toast {
-    left: var(--buzz-x, 12px);
-    right: var(--buzz-x, 12px);
+    inset-inline-start: var(--buzz-x, 12px);
+    inset-inline-end: var(--buzz-x, 12px);
     width: auto;
   }
 
   .Buzz--ticker {
     height: 36px;
-    padding-left: 12px;
+    padding-inline-start: 12px;
   }
 }
 
