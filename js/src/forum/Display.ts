@@ -62,7 +62,8 @@ function hrefFor(event: BuzzEvent): string | null {
 }
 
 function profileHref(user: BuzzUser | null): string | null {
-  return user && app.routes.user ? app.route('user', { username: user.slug }) : null;
+  // A masked member has no slug: no link.
+  return user?.slug && app.routes.user ? app.route('user', { username: user.slug }) : null;
 }
 
 /** A plain left click on one of our links routes inside the app. */
