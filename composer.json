@@ -45,7 +45,8 @@
         "ernestdefoe/onramp": "Broadcast members finishing their onboarding quest.",
         "ernestdefoe/brainstorm": "Broadcast quizzes passed.",
         "ernestdefoe/curio": "Broadcast items added to public collections.",
-        "ernestdefoe/client-area": "Broadcast store purchases."
+        "ernestdefoe/client-area": "Broadcast store purchases.",
+        "ianm/gravatar": "Members show the same Gravatar pictures as on the rest of the forum."
     },
     "autoload": {
         "psr-4": {
@@ -79,7 +80,8 @@
                 "ernestdefoe/onramp",
                 "ernestdefoe/brainstorm",
                 "ernestdefoe/curio",
-                "ernestdefoe/client-area"
+                "ernestdefoe/client-area",
+                "ianm/gravatar"
             ]
         }
     },
@@ -89,7 +91,8 @@
         "flarum/suspend": "^2.0",
         "flarum/tags": "^2.0",
         "flarum/testing": "^2.0",
-        "fof/badges": "^2.0"
+        "fof/badges": "^2.0",
+        "ianm/gravatar": "^2.0"
     },
     "config": {
         "sort-packages": true

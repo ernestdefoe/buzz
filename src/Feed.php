@@ -9,7 +9,6 @@ use Flarum\Post\Post;
 use Flarum\User\Guest;
 use Flarum\User\User;
 use Illuminate\Contracts\Cache\Repository as Cache;
-use Illuminate\Contracts\Filesystem\Factory as Filesystem;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Collection;
 use Psr\Log\LoggerInterface;
@@ -43,7 +42,7 @@ class Feed
         private ExtensionManager $extensions,
         private SlugManager $slugs,
         private TranslatorInterface $translator,
-        private Filesystem $filesystem,
+        private Pictures $pictures,
         private LoggerInterface $log,
     ) {
     }
@@ -120,7 +119,7 @@ class Feed
             return null;
         }
 
-        $columns = ['buzz_events.*', 'users.username as buzz_username', 'users.avatar_url as buzz_avatar'];
+        $columns = ['buzz_events.*', 'users.username as buzz_username', 'users.avatar_url as buzz_avatar', 'users.email as buzz_email'];
         $nicknames = $this->extensions->isEnabled('flarum-nicknames');
 
         if ($nicknames) {
@@ -289,12 +288,12 @@ class Feed
      */
     private function author(BuzzEvent $row): array
     {
-        // A read-only stand-in for the name and slug. Its avatar is never asked
-        // for: an avatar driver may generate one and save() the model, which on a
-        // stand-in is an INSERT of a member who already exists (Boring Avatars
-        // did, and every poll answered 500).
+        // A read-only stand-in for the name, slug and picture. Its avatar_url is
+        // never read unless one is uploaded (Pictures): an avatar driver may
+        // generate one and save() the model, which on a stand-in is an INSERT of a
+        // member who already exists (Boring Avatars did, and every poll answered 500).
         $model = new User();
-        $model->forceFill(['id' => $row->user_id, 'username' => $row->getAttribute('buzz_username')]);
+        $model->forceFill(['id' => $row->user_id, 'username' => $row->getAttribute('buzz_username'), 'email' => $row->getAttribute('buzz_email'), 'avatar_url' => $row->getAttribute('buzz_avatar')]);
 
         if ($row->getAttribute('buzz_nickname') !== null) {
             $model->setAttribute('nickname', $row->getAttribute('buzz_nickname'));
@@ -305,24 +304,11 @@ class Feed
 
         return [
             'name' => $masked ? self::mask((string) $model->display_name) : $model->display_name,
-            // The same picture stands on their profile, so a masked member gets the initial.
-            'avatar' => $masked ? null : $this->storedAvatar($row->getAttribute('buzz_avatar')),
+            // The same picture stands on their profile, and a Gravatar's address holds the
+            // member's id or their email address scrambled: a masked member gets the initial.
+            'avatar' => $masked ? null : $this->pictures->of($model),
             'slug' => $masked ? null : $this->slugs->forResource(User::class)->toSlug($model),
         ];
-    }
-
-    /**
-     * The avatar a member uploaded (or an admin set as a full URL), as core
-     * turns it into a URL. A member without one gets Buzz's own initial, so a
-     * poll never runs an avatar driver: no generation and no write per poll.
-     */
-    private function storedAvatar(mixed $path): ?string
-    {
-        if (! is_string($path) || $path === '') {
-            return null;
-        }
-
-        return str_contains($path, '://') ? $path : $this->filesystem->disk('flarum-avatars')->url($path);
     }
 
     /** "John Doe" → "J…e", as Invision's Live Activity masks names. */

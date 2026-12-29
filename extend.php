@@ -16,6 +16,7 @@ use ErnestDefoe\Buzz\Console\PruneCommand;
 use ErnestDefoe\Buzz\Extend\Buzz;
 use ErnestDefoe\Buzz\Integration;
 use ErnestDefoe\Buzz\Listener\CoreActivity;
+use ErnestDefoe\Buzz\Pictures;
 use Flarum\Api\Context;
 use Flarum\Api\Endpoint;
 use Flarum\Api\Resource\ForumResource;
@@ -101,6 +102,8 @@ return [
         ->type('member', 'fas fa-user-plus', 'ernestdefoe-buzz.forum.event.member', ['name' => 'ernestdefoe-buzz.admin.types.member']),
 
     (new Extend\Conditional())
+        // Members' pictures follow the Gravatar extension's settings.
+        ->whenExtensionEnabled('ianm-gravatar', fn () => [new Pictures()])
         ->whenExtensionEnabled('flarum-approval', fn () => [
             (new Extend\Event())->listen(\Flarum\Approval\Event\PostWasApproved::class, [CoreActivity::class, 'approved']),
         ])
