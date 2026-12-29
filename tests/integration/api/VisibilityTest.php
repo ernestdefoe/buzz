@@ -39,16 +39,18 @@ class VisibilityTest extends BuzzTestCase
     }
 
     #[Test]
-    public function masked_names_never_leave_the_server_and_lose_their_profile_link(): void
+    public function masked_names_never_leave_the_server_and_lose_their_picture_and_profile_link(): void
     {
         $this->setting('ernestdefoe-buzz.mask_names', '1');
         $this->boot();
+        User::query()->whereKey(3)->update(['avatar_url' => 'own.png']);
         $d = $this->startDiscussion(2, 'Hello world', [1]);
         $this->reply(3, (int) $d['id']);
 
         $events = $this->poll(null, ['after' => 0])['body']['events'];
         $this->assertSame('m…r', $events[1]['user']['name'], '"moderator" becomes "m…r"');
         $this->assertNull($events[1]['user']['slug']);
+        $this->assertNull($events[1]['user']['avatar'], 'their profile shows the same picture');
         $this->assertStringNotContainsString('moderator', json_encode($events));
     }
 

@@ -300,12 +300,13 @@ class Feed
             $model->setAttribute('nickname', $row->getAttribute('buzz_nickname'));
         }
 
-        // Masked here, not in the browser, so the full name never leaves the server.
+        // Masked here, not in the browser, so the full name and the picture never leave the server.
         $masked = $this->settings->bool('mask_names', false);
 
         return [
             'name' => $masked ? self::mask((string) $model->display_name) : $model->display_name,
-            'avatar' => $this->storedAvatar($row->getAttribute('buzz_avatar')),
+            // The same picture stands on their profile, so a masked member gets the initial.
+            'avatar' => $masked ? null : $this->storedAvatar($row->getAttribute('buzz_avatar')),
             'slug' => $masked ? null : $this->slugs->forResource(User::class)->toSlug($model),
         ];
     }
